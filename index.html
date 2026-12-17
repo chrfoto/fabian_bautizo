@@ -188,6 +188,75 @@
         .water-drop-4 { animation: waterDropFall 1.7s ease-in infinite 0.25s; }
         .water-drop-5 { animation: waterDropFall 1.7s ease-in infinite 0.85s; }
 
+        /* ========================================================
+           ZORRITO ROJO INTERACTIVO ENTRE BLOQUES
+           ======================================================== */
+        #little-fox-companion {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 78px;
+            height: 68px;
+            z-index: 35;
+            pointer-events: none;
+            will-change: transform;
+            filter: drop-shadow(0 6px 10px rgba(92, 13, 20, 0.16));
+        }
+
+        /* Movimientos internos del zorrito (caminar, cola, orejas, colgarse) */
+        @keyframes foxTailWag {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(10deg); }
+        }
+        .fox-tail {
+            transform-box: fill-box;
+            transform-origin: right center;
+            animation: foxTailWag 1.4s ease-in-out infinite;
+        }
+
+        @keyframes foxLegFront {
+            0%, 100% { transform: rotate(-22deg); }
+            50% { transform: rotate(22deg); }
+        }
+        @keyframes foxLegBack {
+            0%, 100% { transform: rotate(22deg); }
+            50% { transform: rotate(-22deg); }
+        }
+        .fox-walking .leg-fl, .fox-walking .leg-br {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: foxLegFront 0.36s ease-in-out infinite;
+        }
+        .fox-walking .leg-fr, .fox-walking .leg-bl {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: foxLegBack 0.36s ease-in-out infinite;
+        }
+        .fox-walking .fox-body-group {
+            animation: foxBob 0.36s ease-in-out infinite;
+        }
+        @keyframes foxBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2.5px); }
+        }
+
+        /* Estado colgando del borde */
+        @keyframes foxHangSwing {
+            0%, 100% { transform: rotate(-4deg) translateY(0px); }
+            50% { transform: rotate(4deg) translateY(2px); }
+        }
+        .fox-hanging .fox-body-group {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: foxHangSwing 1.8s ease-in-out infinite;
+        }
+
+        /* Estado saltando */
+        .fox-jumping .fox-body-group {
+            transform: rotate(-16deg) scaleX(1.06);
+            transition: transform 0.25s ease-out;
+        }
+
         /* Tarjeta elegante con borde doble */
         .royal-card {
             background: rgba(255, 255, 255, 0.85);
@@ -223,6 +292,67 @@
 
     <!-- Canvas de Hojas Cayendo y Brillos Dorados -->
     <canvas id="magic-canvas"></canvas>
+
+    <!-- Zorrito Rojo de El Principito (Camina, salta y se cuelga entre tarjetas) -->
+    <div id="little-fox-companion" aria-hidden="true">
+        <svg id="fox-svg" viewBox="0 0 110 95" class="w-full h-full overflow-visible">
+            <g class="fox-body-group">
+                <!-- Cola esponjosa rojiza con punta crema -->
+                <g class="fox-tail">
+                    <path d="M36,58 C16,52 4,38 10,25 C16,16 32,26 42,46 Z" fill="#C83E2B" stroke="#5C1910" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Punta blanca/crema de la cola -->
+                    <path d="M10,25 C13,20 20,21 24,27 C18,30 13,31 9,29 Z" fill="#FFFDF9"/>
+                </g>
+
+                <!-- Patitas traseras -->
+                <g class="leg-bl">
+                    <rect x="38" y="62" width="6" height="17" rx="3" fill="#9E2A1C" stroke="#5C1910" stroke-width="1.2"/>
+                    <ellipse cx="41" cy="79" rx="4" ry="2.5" fill="#2B1B17"/>
+                </g>
+                <g class="leg-br">
+                    <rect x="46" y="63" width="6" height="17" rx="3" fill="#C83E2B" stroke="#5C1910" stroke-width="1.2"/>
+                    <ellipse cx="49" cy="80" rx="4" ry="2.5" fill="#2B1B17"/>
+                </g>
+
+                <!-- Cuerpo del zorrito -->
+                <path d="M35,54 C35,44 52,41 68,45 C76,47 78,56 71,63 C60,68 42,66 35,54 Z" fill="#D94E34" stroke="#5C1910" stroke-width="1.4"/>
+                <!-- Pecho blanco/crema -->
+                <path d="M64,46 C73,48 76,55 71,62 C66,64 61,60 61,54 C61,49 62,47 64,46 Z" fill="#FFFDF9"/>
+
+                <!-- Patitas delanteras (también sirven como garritas al colgarse) -->
+                <g class="leg-fl">
+                    <rect x="61" y="61" width="6" height="18" rx="3" fill="#9E2A1C" stroke="#5C1910" stroke-width="1.2"/>
+                    <ellipse cx="64" cy="79" rx="4" ry="2.5" fill="#2B1B17"/>
+                </g>
+                <g class="leg-fr">
+                    <rect x="69" y="61" width="6" height="18" rx="3" fill="#C83E2B" stroke="#5C1910" stroke-width="1.2"/>
+                    <ellipse cx="72" cy="79" rx="4" ry="2.5" fill="#2B1B17"/>
+                </g>
+
+                <!-- Cabeza triangular expresiva de El Principito -->
+                <g transform="translate(56, 20)">
+                    <!-- Oreja izquierda (fondo) -->
+                    <path d="M12,14 L8,0 L21,10 Z" fill="#9E2A1C" stroke="#5C1910" stroke-width="1.3" stroke-linejoin="round"/>
+                    <!-- Oreja derecha (frente) -->
+                    <path d="M21,13 L26,-2 L32,14 Z" fill="#D94E34" stroke="#5C1910" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M23,12 L26,2 L29,12 Z" fill="#FDE68A" opacity="0.7"/>
+
+                    <!-- Rostro rojizo -->
+                    <path d="M6,22 C8,11 26,9 34,18 L46,24 C47,26 45,28 42,29 L30,33 C18,35 7,30 6,22 Z" fill="#D94E34" stroke="#5C1910" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Mejillas blancas -->
+                    <path d="M14,25 C22,24 32,24 43,25 L41,29 C30,33 19,33 14,25 Z" fill="#FFFDF9"/>
+
+                    <!-- Naricita negra -->
+                    <circle cx="45" cy="24.5" r="2.4" fill="#1E293B"/>
+                    <!-- Ojito tierno con brillo -->
+                    <circle cx="29" cy="19" r="2.3" fill="#1E293B"/>
+                    <circle cx="29.8" cy="18.2" r="0.8" fill="#FFFFFF"/>
+                    <!-- Sonrisita sutil -->
+                    <path d="M33,27 Q37,29 40,27" fill="none" stroke="#5C1910" stroke-width="1.1" stroke-linecap="round"/>
+                </g>
+            </g>
+        </svg>
+    </div>
 
     <!-- Pantalla de Bienvenida / Sobre Digital (Opcional para activar música e inmersión) -->
     <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-cream-50/95 backdrop-blur-md transition-opacity duration-700 p-4">
@@ -439,8 +569,8 @@
                 <div class="relative z-10 p-1.5 rounded-full bg-gradient-to-b from-gold-400 via-gold-500 to-crimson-700 shadow-xl">
                     <div class="p-1 rounded-full bg-cream-50">
                         <div class="w-52 h-52 sm:w-60 sm:h-60 rounded-full overflow-hidden relative bg-cream-100">
-                            <img src="https://drive.google.com/thumbnail?id=1DWHvCNVEAroOSdH9GElX_PxY2ceABE8P&sz=w1000" 
-                                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1DWHvCNVEAroOSdH9GElX_PxY2ceABE8P=w1000';"
+                            <img src="https://drive.google.com/thumbnail?id=1qUDiI9KWR-wwp-LLM-e4vo-lDzCBHzJK&sz=w1000" 
+                                 onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1qUDiI9KWR-wwp-LLM-e4vo-lDzCBHzJK=w1000';"
                                  alt="Rodrigo Fabián Zapién Orozco" 
                                  class="w-full h-full object-cover object-center">
                         </div>
@@ -1084,10 +1214,202 @@
         }
         window.addEventListener('scroll', checkScrollReveal);
 
+        // ==========================================
+        // 5. ZORRITO ROJO INTERACTIVO ENTRE BLOQUES
+        // ==========================================
+        class LittleFoxCompanion {
+            constructor() {
+                this.el = document.getElementById('little-fox-companion');
+                this.svg = document.getElementById('fox-svg');
+                this.x = window.innerWidth * 0.5;
+                this.y = 120;
+                this.dir = 1; // 1 = derecha, -1 = izquierda
+                this.state = 'walking'; // 'walking', 'jumping', 'hanging', 'idle'
+                this.currentCardIndex = 0;
+                this.targetX = this.x;
+                this.stateTimer = 0;
+
+                // Para saltos parabólicos
+                this.jumpStart = { x: 0, y: 0 };
+                this.jumpEnd = { x: 0, y: 0 };
+                this.jumpProgress = 0;
+                this.jumpDuration = 0.75; // segundos
+                this.lastTime = performance.now();
+            }
+
+            getCards() {
+                return Array.from(document.querySelectorAll('main .royal-card'));
+            }
+
+            getCardBounds(card) {
+                const rect = card.getBoundingClientRect();
+                return {
+                    left: rect.left + window.scrollX,
+                    right: rect.right + window.scrollX,
+                    top: rect.top + window.scrollY,
+                    bottom: rect.bottom + window.scrollY,
+                    width: rect.width
+                };
+            }
+
+            setVisualState(newState) {
+                this.state = newState;
+                this.el.classList.remove('fox-walking', 'fox-jumping', 'fox-hanging');
+                if (newState === 'walking') this.el.classList.add('fox-walking');
+                if (newState === 'jumping') this.el.classList.add('fox-jumping');
+                if (newState === 'hanging') this.el.classList.add('fox-hanging');
+            }
+
+            pickNextAction() {
+                const cards = this.getCards();
+                if (!cards.length) return;
+
+                // Buscar tarjetas cercanas al viewport actual para que el usuario siempre vea al zorrito
+                const viewportCenter = window.scrollY + window.innerHeight * 0.48;
+                let closestIdx = this.currentCardIndex;
+                let minDist = Infinity;
+
+                cards.forEach((c, idx) => {
+                    const b = this.getCardBounds(c);
+                    const cardCenter = (b.top + b.bottom) / 2;
+                    const dist = Math.abs(cardCenter - viewportCenter);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestIdx = idx;
+                    }
+                });
+
+                // Si el usuario hizo scroll lejos de la tarjeta actual, brincar hacia la tarjeta visible
+                if (closestIdx !== this.currentCardIndex) {
+                    this.startJumpToCard(closestIdx);
+                    return;
+                }
+
+                const card = cards[this.currentCardIndex];
+                const b = this.getCardBounds(card);
+                const roll = Math.random();
+
+                if (roll < 0.32 && cards.length > 1) {
+                    // Brincar a otra tarjeta adyacente
+                    const nextIdx = (this.currentCardIndex + (Math.random() > 0.4 ? 1 : -1) + cards.length) % cards.length;
+                    this.startJumpToCard(nextIdx);
+                } else if (roll < 0.58) {
+                    // Colgarse del borde izquierdo o derecho de la tarjeta actual
+                    const hangLeft = Math.random() > 0.5;
+                    this.startHangOnCard(b, hangLeft);
+                } else {
+                    // Caminar sobre el borde superior de la tarjeta
+                    const margin = 36;
+                    this.targetX = b.left + margin + Math.random() * Math.max(20, b.width - margin * 2 - 70);
+                    this.dir = this.targetX >= this.x ? 1 : -1;
+                    this.setVisualState('walking');
+                    this.stateTimer = 2.8 + Math.random() * 2;
+                }
+            }
+
+            startJumpToCard(targetIdx) {
+                const cards = this.getCards();
+                if (!cards[targetIdx]) return;
+                this.currentCardIndex = targetIdx;
+                const b = this.getCardBounds(cards[targetIdx]);
+                const margin = 40;
+                const destX = b.left + margin + Math.random() * Math.max(20, b.width - margin * 2 - 70);
+                const destY = b.top - 54; // Posado justo encima del borde de la tarjeta
+
+                this.jumpStart = { x: this.x, y: this.y };
+                this.jumpEnd = { x: destX, y: destY };
+                this.dir = destX >= this.x ? 1 : -1;
+                this.jumpProgress = 0;
+                this.setVisualState('jumping');
+            }
+
+            startHangOnCard(bounds, onLeft) {
+                // Posicionarse en la esquina superior y colgarse
+                this.x = onLeft ? bounds.left + 8 : bounds.right - 72;
+                this.y = bounds.top - 18; // Asomando orejas y patitas delanteras sobre el borde
+                this.dir = onLeft ? 1 : -1;
+                this.setVisualState('hanging');
+                this.stateTimer = 2.4 + Math.random() * 1.4;
+            }
+
+            update(now) {
+                const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+                this.lastTime = now;
+
+                const cards = this.getCards();
+                if (!cards.length) return;
+
+                if (this.state === 'jumping') {
+                    this.jumpProgress += dt / this.jumpDuration;
+                    if (this.jumpProgress >= 1) {
+                        this.x = this.jumpEnd.x;
+                        this.y = this.jumpEnd.y;
+                        this.setVisualState('idle');
+                        this.stateTimer = 0.7;
+                    } else {
+                        const t = this.jumpProgress;
+                        // Interpolación lineal en X y arco parabólico elevado en Y
+                        this.x = this.jumpStart.x + (this.jumpEnd.x - this.jumpStart.x) * t;
+                        const linearY = this.jumpStart.y + (this.jumpEnd.y - this.jumpStart.y) * t;
+                        const arcHeight = Math.max(55, Math.abs(this.jumpEnd.y - this.jumpStart.y) * 0.35 + 45);
+                        this.y = linearY - Math.sin(t * Math.PI) * arcHeight;
+                    }
+                } else if (this.state === 'walking') {
+                    const card = cards[this.currentCardIndex];
+                    if (card) {
+                        const b = this.getCardBounds(card);
+                        this.y = b.top - 54;
+                        const speed = 58; // px por segundo
+                        const dx = this.targetX - this.x;
+                        if (Math.abs(dx) < 4) {
+                            this.setVisualState('idle');
+                            this.stateTimer = 1.1 + Math.random() * 1.2;
+                        } else {
+                            this.dir = dx > 0 ? 1 : -1;
+                            this.x += this.dir * speed * dt;
+                        }
+                    }
+                    this.stateTimer -= dt;
+                    if (this.stateTimer <= 0) this.pickNextAction();
+                } else {
+                    // Estado 'hanging' o 'idle'
+                    const card = cards[this.currentCardIndex];
+                    if (card && this.state === 'idle') {
+                        const b = this.getCardBounds(card);
+                        this.y = b.top - 54;
+                    }
+                    this.stateTimer -= dt;
+                    if (this.stateTimer <= 0) {
+                        this.pickNextAction();
+                    }
+                }
+
+                // Aplicar posición y volteo horizontal según dirección
+                this.el.style.transform = `translate3d(${this.x}px, ${this.y}px, 0)`;
+                this.svg.style.transform = `scaleX(${this.dir})`;
+            }
+        }
+
         window.onload = function() {
             initParticles();
             animateParticles();
             checkScrollReveal();
+
+            // Iniciar al zorrito rojo sobre la primera tarjeta
+            const fox = new LittleFoxCompanion();
+            const firstCard = document.querySelector('main .royal-card');
+            if (firstCard) {
+                const rect = firstCard.getBoundingClientRect();
+                fox.x = rect.left + window.scrollX + 45;
+                fox.y = rect.top + window.scrollY - 54;
+                fox.pickNextAction();
+            }
+
+            function foxLoop(now) {
+                fox.update(now);
+                requestAnimationFrame(foxLoop);
+            }
+            requestAnimationFrame(foxLoop);
         };
     </script>
 </body>
